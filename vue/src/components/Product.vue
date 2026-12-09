@@ -1,6 +1,6 @@
 <template>
     <div class="crumbs">
-        <a href="#catalog" class="crumb-link">←&nbsp; Каталог</a>
+        <RouterLink to="/" class="crumb-link">←&nbsp; Каталог</RouterLink>
         <span class="crumb-sep">/</span>
         <span class="crumb-now">Могила «Монолит»</span>
     </div>

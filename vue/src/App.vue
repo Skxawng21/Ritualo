@@ -11,6 +11,7 @@
     </div>
     <div>
       <RouterLink to="/product">Продукт</RouterLink>
+      <RouterLink to="/cart">Корзина</RouterLink>
     </div>
   </header>
   <main>
