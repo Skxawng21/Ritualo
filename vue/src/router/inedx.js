@@ -4,6 +4,6 @@ import Catalog from '../components/Catalog.vue'
 export default createRouter({
     history:createWebHistory(),
     routes:[
-        {path:'/',component:Catalog},
+        {path:'/',component:Catalog}
     ]
 }) 
