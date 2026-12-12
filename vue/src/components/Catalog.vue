@@ -35,7 +35,7 @@
                 </div>
             </div>
         </RouterLink>
-        <RouterLink to="/product" tag="div" class="product-card">
+        <RouterLink to="/castom" tag="div" class="product-card">
             <div class="product-img">
                 <img src="/«Монолит».png" alt="монолит">
             </div>

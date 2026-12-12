@@ -6,6 +6,7 @@ import Admin from '../components/Admin.vue'
 import Login from '../components/Login.vue'
 import Register from '../components/Register.vue'
 import Account from '../components/Account.vue'
+import CastomProduct from '../components/CastomProduct.vue'
 
 export default createRouter({
     history:createWebHistory(),
@@ -16,6 +17,7 @@ export default createRouter({
         {path:'/admin',component:Admin},
         {path:'/login',component:Login},
         {path:'/register',component:Register},
-        {path:'/account',component:Account}
+        {path:'/account',component:Account},
+        {path:'/castom',component:CastomProduct}
     ]
 }) 
