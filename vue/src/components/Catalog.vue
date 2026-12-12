@@ -17,7 +17,7 @@
     <h1 class="section-class">Каталог</h1>
     <div class="section-catalog">
 
-        <div class="product-card">
+        <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
                 <img src="/«Монолит».png" alt="монолит">
             </div>
@@ -34,8 +34,8 @@
                     <div class="round round4"></div>
                 </div>
             </div>
-        </div>
-        <div class="product-card">
+        </RouterLink>
+        <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
                 <img src="/«Монолит».png" alt="монолит">
             </div>
@@ -52,8 +52,8 @@
                     <div class="round round4"></div>
                 </div>
             </div>
-        </div>
-        <div class="product-card">
+        </RouterLink>
+        <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
                 <img src="/«Монолит».png" alt="монолит">
             </div>
@@ -70,8 +70,8 @@
                     <div class="round round4"></div>
                 </div>
             </div>
-        </div>
-        <div class="product-card">
+        </RouterLink>
+        <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
                 <img src="/«Монолит».png" alt="монолит">
             </div>
@@ -88,8 +88,8 @@
                     <div class="round round4"></div>
                 </div>
             </div>
-        </div>
-        <div class="product-card">
+        </RouterLink>
+        <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
                 <img src="/«Монолит».png" alt="монолит">
             </div>
@@ -106,8 +106,8 @@
                     <div class="round round4"></div>
                 </div>
             </div>
-        </div>
-        <div class="product-card">
+        </RouterLink>
+        <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
                 <img src="/«Монолит».png" alt="монолит">
             </div>
@@ -124,7 +124,7 @@
                     <div class="round round4"></div>
                 </div>
             </div>
-        </div>
+        </RouterLink>
     </div>
 </template>
 <style scoped>

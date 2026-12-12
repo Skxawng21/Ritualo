@@ -312,6 +312,9 @@ code {
   --bg:#CBA686;
   --g:#A9A49C;
 }
+a{
+  text-decoration: none;
+}
 html,
 body {
   margin: 0;

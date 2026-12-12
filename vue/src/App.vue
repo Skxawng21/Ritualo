@@ -10,9 +10,11 @@
       </div>
     </div>
     <div>
-      <RouterLink to="/product">Продукт</RouterLink>
+      <RouterLink to="/">Каталог</RouterLink>
       <RouterLink to="/cart">Корзина</RouterLink>
       <RouterLink to="/admin">Админ</RouterLink>
+      <RouterLink to="/account">Аккаунт</RouterLink>
+      <RouterLink to="/login">Вход</RouterLink>
     </div>
   </header>
   <main>

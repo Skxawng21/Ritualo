@@ -3,6 +3,9 @@ import Catalog from '../components/Catalog.vue'
 import Product from '../components/Product.vue'
 import Cart from '../components/Cart.vue'
 import Admin from '../components/Admin.vue'
+import Login from '../components/Login.vue'
+import Register from '../components/Register.vue'
+import Account from '../components/Account.vue'
 
 export default createRouter({
     history:createWebHistory(),
@@ -10,6 +13,9 @@ export default createRouter({
         {path:'/',component:Catalog},
         {path:'/product',component:Product},
         {path:'/cart',component:Cart},
-        {path:'/admin',component:Admin}
+        {path:'/admin',component:Admin},
+        {path:'/login',component:Login},
+        {path:'/register',component:Register},
+        {path:'/account',component:Account}
     ]
 }) 
