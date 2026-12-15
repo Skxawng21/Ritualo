@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -303,71 +305,82 @@ code {
 }
 
 /* ----------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
 :root{
   --w:#F6F2EB;
   --b:#050505;
   --bg:#CBA686;
   --g:#A9A49C;
 }
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+}
 a{
   text-decoration: none;
+}
+img{
+  max-width: 100%;
 }
 html,
 body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   background: var(--b);
   font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
 }
 .mono {
   font-family: "IBM Plex Mono", monospace;
   font-weight: 400;
 }
 #app {
-  width: 90%;
+  width: min(90%, 1400px);
   min-height: 100vh;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
-  margin: auto;
   border: none;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   text-align: left;
 }
-/* ШАПКА */
+/* Шапка */
 header{
   width: 100%;
-  padding: 20px;
+  padding: 20px 0;
   border-bottom:1px solid #292826 ;
   display: flex;
   justify-content: space-between;
+  gap: 16px;
 }
 .logo-block {
-  width: 100%;
+  width: auto;
+  min-width: 0;
   height: 70px;
   display: flex;
-  gap: 5px;
+  gap: 10px;
+  align-items: center;
 }
 .logo {
   width: 60px;
   height: 70px;
+  flex: 0 0 auto;
 }
 
 .logo img {
   width: 100%;
   height: 100%;
+  display: block;
 }
 
 .logo-text{
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
 }
 .logo-name {
   font-size: 20px;
@@ -377,48 +390,56 @@ header{
 
 .logo-description {
   font-size: 12px;
-  font-weight: regular;
+  font-weight: 400;
+  color: #A9A49C;
 }
-/* ФУТЕР */
+/* Подвал */
 footer{
   width: 100%;
-  padding: 20px;
+  padding: 20px 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   border-top:1px solid #292826 ;
 }
 .footer-txt{
   font-size: 15px;
+  color: #A9A49C;
 }
-/* МЕЙН */
+/* Основное */
 main{
   width: 100%;
-  padding: 20px;
+  padding: 20px 0;
   background: var(--b);
+  flex: 1;
 }
 .section-catalog{
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 24px;
   background: var(--b);
 }
 .product-card{
-  width: 500px;
+  width: 100%;
+  min-width: 0;
   height: auto;
   background: transparent;
-  margin-bottom: 30px;
+  display: block;
 }
 .product-img{
-  width: 500px;
-  height: 450px;
-  object-fit: cover;
+  width: 100%;
+  aspect-ratio: 10 / 9;
+  height: auto;
+  overflow: hidden;
+  background: #191816;
 }
 .product-img img{
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 
 }
 .product-info{
@@ -429,21 +450,27 @@ main{
 .product-name{
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
     margin-top: 15px;
 }
 .name{
     font-weight: 600;
     font-size: 25px;
     color: var(--w);
+    line-height: 1.2;
 }
 .price{
-    font-weight: 400px;
+    font-weight: 400;
     color: var(--bg);
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 .description{
   font-weight: 300;
   font-size: 17px;
   color: var(--g);
+  line-height: 1.5;
 }
 .round{
     width: 15px;
@@ -462,4 +489,22 @@ main{
 }
 .round4{
     background-color: var(--w);
+}
+
+/* Общие мобильные правки */
+@media (max-width: 900px) {
+  #app { width: min(92%, 1400px); }
+  main { padding: 16px 0; }
+}
+@media (max-width: 700px) {
+  #app { width: min(100% - 32px, 1400px); }
+  .section-catalog { grid-template-columns: 1fr; gap: 24px; }
+  .name { font-size: 22px; }
+  .description { font-size: 15px; }
+  .footer-txt { font-size: 13px; }
+}
+@media (max-width: 420px) {
+  #app { width: min(100% - 24px, 1400px); }
+  .logo { width: 48px; height: 56px; }
+  .logo-block { height: auto; }
 }

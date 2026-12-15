@@ -224,9 +224,7 @@
 </template>
 
 <style scoped>
-a{
-    text-decoration: none;
-}
+a{ text-decoration: none; }
 .crumbs {
     margin-bottom: 26px;
     display: flex;
@@ -234,24 +232,11 @@ a{
     gap: 10px;
     font-size: 15px;
     line-height: 18px;
+    flex-wrap: wrap;
 }
-
-.crumb-link {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 500;
-    color: #cba686;
-}
-
-.crumb-sep {
-    font-family: "IBM Plex Mono", monospace;
-    color: #AAA49B;
-}
-
-.crumb-now {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 500;
-    color: #aaa49b;
-}
+.crumb-link { font-family: "Montserrat", sans-serif; font-weight: 500; color: #cba686; }
+.crumb-sep { font-family: "IBM Plex Mono", monospace; color: #AAA49B; }
+.crumb-now { font-family: "Montserrat", sans-serif; font-weight: 500; color: #aaa49b; }
 
 .cart-head {
     display: flex;
@@ -263,16 +248,14 @@ a{
     padding-bottom: 17px;
     margin-bottom: 34px;
 }
-
 .cart-title {
     font-family: "Montserrat", sans-serif;
     font-weight: 700;
-    font-size: 56px;
-    line-height: 62px;
-    letter-spacing: -2.8px;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -2px;
     color: #f6f2eb;
 }
-
 .back-link {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
@@ -283,26 +266,19 @@ a{
 
 .checkout {
     display: grid;
-    grid-template-columns: minmax(0, 824fr) minmax(0, 424fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
 }
-
-.left-col {
-    display: flex;
-    flex-direction: column;
-    gap: 38px;
-    min-width: 0;
-}
-
+.left-col { display: flex; flex-direction: column; gap: 38px; min-width: 0; }
 .items-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 18px;
+    flex-wrap: wrap;
 }
-
 .items-title {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
@@ -311,7 +287,6 @@ a{
     letter-spacing: -0.55px;
     color: #f6f2eb;
 }
-
 .items-count {
     font-family: "IBM Plex Mono", monospace;
     font-weight: 400;
@@ -320,13 +295,12 @@ a{
     letter-spacing: 1.05px;
     color: #cba686;
 }
-
 .cart-labels {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 112px 104px;
     gap: 20px;
     align-items: center;
-    height: 37px;
+    min-height: 37px;
     border-bottom: 1px solid #292826;
     font-family: "IBM Plex Mono", monospace;
     font-weight: 400;
@@ -335,10 +309,7 @@ a{
     letter-spacing: 1.05px;
     color: #aaa49b;
 }
-
-.right {
-    text-align: right;
-}
+.right { text-align: right; }
 
 .cart-row {
     display: grid;
@@ -348,14 +319,12 @@ a{
     border-bottom: 1px solid #292826;
     padding: 16px 0;
 }
-
 .product {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     min-width: 0;
 }
-
 .product-photo {
     width: 104px;
     height: 102px;
@@ -363,30 +332,16 @@ a{
     object-fit: cover;
     background: #151412;
 }
-
-.photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.product-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
+.photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.product-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .product-name {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
     font-size: 18px;
-    line-height: 23px;
+    line-height: 1.3;
     letter-spacing: -0.27px;
     color: #f6f2eb;
 }
-
 .product-price {
     font-family: "Montserrat", sans-serif;
     font-weight: 500;
@@ -394,7 +349,6 @@ a{
     line-height: 17px;
     color: #aaa49b;
 }
-
 .color-line {
     display: flex;
     flex-wrap: wrap;
@@ -406,16 +360,8 @@ a{
     font-size: 12px;
     line-height: 18px;
 }
-
-.color-label {
-    color: #aaa49b;
-}
-
-.color-list {
-    display: flex;
-    gap: 4px;
-}
-
+.color-label { color: #aaa49b; }
+.color-list { display: flex; gap: 4px; flex-wrap: wrap; }
 .swatch {
     width: 28px;
     height: 28px;
@@ -424,16 +370,8 @@ a{
     border: 1px solid #36332f;
     background: #191816;
 }
-
-.color {
-    width: 18px;
-    height: 18px;
-    border-radius: 100%;
-}
-
-.color-name {
-    color: #f6f2eb;
-}
+.color { width: 18px; height: 18px; border-radius: 100%; }
+.color-name { color: #f6f2eb; }
 
 .qty {
     display: flex;
@@ -444,7 +382,6 @@ a{
     border: 1px solid #36332f;
     background: #151412;
 }
-
 .qty-btn {
     display: flex;
     height: 39px;
@@ -461,9 +398,7 @@ a{
     transition: background-color 150ms ease;
     cursor: pointer;
 }
-.qty-btn:hover{
-    background: rgb(71, 70, 70);
-}
+.qty-btn:hover{ background: rgb(71, 70, 70); }
 .qty-num {
     display: flex;
     height: 39px;
@@ -478,15 +413,7 @@ a{
     border: none;
     color: #f6f2eb;
 }
-
-.row-total {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-    text-align: right;
-}
-
+.row-total { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; text-align: right; }
 .row-sum {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
@@ -495,7 +422,6 @@ a{
     color: #f6f2eb;
     white-space: nowrap;
 }
-
 .row-remove {
     font-family: "Montserrat", sans-serif;
     font-weight: 500;
@@ -503,7 +429,6 @@ a{
     line-height: 17px;
     color: #aaa49b;
 }
-
 .items-note {
     padding-top: 13px;
     font-family: "Montserrat", sans-serif;
@@ -522,16 +447,14 @@ a{
     border-bottom: 1px solid #292826;
     padding-bottom: 20px;
 }
-
 .delivery-title {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
-    font-size: 28px;
-    line-height: 36px;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.3;
     letter-spacing: -0.7px;
     color: #f6f2eb;
 }
-
 .delivery-note {
     font-family: "Montserrat", sans-serif;
     font-weight: 400;
@@ -539,27 +462,15 @@ a{
     line-height: 18px;
     color: #aaa49b;
 }
-
 .delivery-fields {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 25px;
+    gap: 20px 24px;
     margin-top: 20px;
 }
-
-.field {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-width: 0;
-}
-
-.field-wide {
-    grid-column: 1 / -1;
-}
-
+.field { width: 100%; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field-wide { grid-column: 1 / -1; }
 .field-label {
     font-family: "Montserrat", sans-serif;
     font-weight: 500;
@@ -567,25 +478,23 @@ a{
     line-height: 18px;
     color: #f6f2eb;
 }
-
 .order-input {
     width: 100%;
-    height: 46px;
-    display: flex;
-    align-items: center;
+    min-height: 46px;
+    display: block;
     border: 1px solid #36332f;
     background: #151412;
     font-family: "Montserrat", sans-serif;
     font-weight: 400;
     font-size: 13px;
     line-height: 18px;
-    color: #aaa49b;
+    color: #f6f2eb;
+    padding: 10px 12px;
+    outline: none;
 }
-
-.order-textarea {
-    height: 78px;
-    align-items: flex-start;
-}
+.order-input::placeholder { color: #aaa49b; }
+.order-input:focus { border-color: #cba686; }
+.order-textarea { min-height: 90px; resize: vertical; }
 
 .right-col {
     display: flex;
@@ -593,16 +502,9 @@ a{
     gap: 23px;
     border: 1px solid #292826;
     background: #191816;
-    padding: 26px 26px 27px;
+    padding: 26px;
     min-width: 0;
 }
-
-.summary-head {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
 .summary-title {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
@@ -611,49 +513,12 @@ a{
     letter-spacing: -0.6px;
     color: #f6f2eb;
 }
-
-.summary-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.summary-line {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.summary-label {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 400;
-    font-size: 13px;
-    line-height: 18px;
-    color: #aaa49b;
-}
-
-.summary-value {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 20px;
-    color: #f6f2eb;
-}
-
-.summary-total {
-    border-top: 1px solid #36332f;
-    padding-top: 15px;
-}
-
-.summary-total-label {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 20px;
-    color: #f6f2eb;
-}
-
+.summary-list { display: flex; flex-direction: column; gap: 15px; }
+.summary-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.summary-label { font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 13px; line-height: 18px; color: #aaa49b; }
+.summary-value { font-family: "Montserrat", sans-serif; font-weight: 500; font-size: 14px; line-height: 20px; color: #f6f2eb; text-align: right; }
+.summary-total { border-top: 1px solid #36332f; padding-top: 15px; }
+.summary-total-label { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 14px; line-height: 20px; color: #f6f2eb; }
 .summary-total-sum {
     font-family: "Montserrat", sans-serif;
     font-weight: 600;
@@ -663,32 +528,15 @@ a{
     color: #f6f2eb;
     white-space: nowrap;
 }
-
-.pay-block {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.pay-title {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 21px;
-    color: #f6f2eb;
-}
-
-.pay-list {
-    display: grid;
-    gap: 9px;
-}
-
+.pay-block { display: flex; flex-direction: column; gap: 9px; }
+.pay-title { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 15px; line-height: 21px; color: #f6f2eb; }
+.pay-list { display: grid; gap: 9px; }
 .pay-option {
     display: flex;
     align-items: center;
     gap: 11px;
     min-height: 45px;
-    padding: 0 12px;
+    padding: 10px 12px;
     border: 1px solid #36332f;
     background: #151412;
     font-family: "Montserrat", sans-serif;
@@ -697,37 +545,42 @@ a{
     line-height: 19px;
     color: #f6f2eb;
 }
-
-.pay-mark {
-    width: 17px;
-    height: 17px;
-    flex: none;
-    border-radius: 50%;
-    border: 1px solid #aaa49b;
-}
-
+.pay-mark { width: 17px; height: 17px; flex: none; border-radius: 50%; border: 1px solid #aaa49b; accent-color: #cba686; }
 .checkout-btn {
     display: flex;
     min-height: 54px;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     background: #cba686;
-    padding: 0 17px;
+    padding: 14px 17px;
     color: #111110;
     border: none;
+    cursor: pointer;
+    width: 100%;
 }
+.checkout-text { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 16px; line-height: 22px; }
+.checkout-arrow { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 19px; line-height: 23px; }
 
-.checkout-text {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 22px;
+@media (max-width: 1100px) {
+    .checkout { grid-template-columns: 1fr; }
 }
-
-.checkout-arrow {
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: 400;
-    font-size: 19px;
-    line-height: 23px;
+@media (max-width: 800px) {
+    .cart-labels { display: none; }
+    .cart-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        align-items: start;
+    }
+    .row-total { align-items: flex-start; text-align: left; }
+    .delivery-fields { grid-template-columns: 1fr; }
+    .field-wide { grid-column: auto; }
+}
+@media (max-width: 520px) {
+    .product { align-items: flex-start; }
+    .product-photo { width: 88px; height: 88px; }
+    .product-name { font-size: 16px; }
+    .right-col { padding: 20px; }
+    .summary-total-sum { font-size: 24px; }
 }
 </style>

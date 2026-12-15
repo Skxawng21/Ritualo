@@ -50,9 +50,7 @@
 </template>
 
 <style scoped>
-a{
-    text-decoration: none;
-}
+a{ text-decoration: none; }
 .crumbs {
   margin-bottom: 26px;
   display: flex;
@@ -60,30 +58,13 @@ a{
   gap: 10px;
   font-size: 15px;
   line-height: 18px;
+  flex-wrap: wrap;
 }
+.crumb-link { font-family: "Montserrat", sans-serif; font-weight: 500; color: #cba686; }
+.crumb-sep { font-family: "IBM Plex Mono", monospace; color: #AAA49B; }
+.crumb-now { font-family: "Montserrat", sans-serif; font-weight: 500; color: #aaa49b; }
 
-.crumb-link {
-  font-family: "Montserrat", sans-serif;
-  font-weight: 500;
-  color: #cba686;
-}
-
-.crumb-sep {
-  font-family: "IBM Plex Mono", monospace;
-  color: #AAA49B;
-}
-
-.crumb-now {
-  font-family: "Montserrat", sans-serif;
-  font-weight: 500;
-  color: #aaa49b;
-}
-
-.login {
-  max-width: 512px;
-  margin-inline: auto;
-}
-
+.login { max-width: 512px; width: 100%; margin-inline: auto; }
 .eyebrow {
   margin-bottom: 10px;
   color: #cba686;
@@ -92,17 +73,15 @@ a{
   line-height: 16px;
   letter-spacing: 1px;
 }
-
 .login-title {
   margin-bottom: 10px;
   font-family: "Montserrat", sans-serif;
   font-weight: 700;
-  font-size: 52px;
-  line-height: 1.173;
-  letter-spacing: -0.044em;
+  font-size: clamp(34px, 7vw, 52px);
+  line-height: 1.17;
+  letter-spacing: -0.04em;
   color: #f6f2eb;
 }
-
 .intro {
   color: #aaa49b;
   font-family: "Montserrat", sans-serif;
@@ -110,23 +89,14 @@ a{
   font-size: 15px;
   line-height: 22px;
 }
-
 .form {
   margin-top: 28px;
   padding: 28px 32px 26px;
   background: #191816;
+  width: 100%;
 }
-
-.fields {
-  display: grid;
-  gap: 16px;
-}
-
-.field {
-  display: grid;
-  gap: 7px;
-}
-
+.fields { display: grid; gap: 16px; }
+.field { display: grid; gap: 7px; min-width: 0; }
 .field-label {
   font-family: "Montserrat", sans-serif;
   font-weight: 500;
@@ -134,10 +104,11 @@ a{
   line-height: 18px;
   color: #f6f2eb;
 }
-
 .field-input {
   width: 100%;
-  height: 46px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
   border: 1px solid #36332f;
   border-radius: 0;
   background: #151412;
@@ -147,24 +118,17 @@ a{
   font-size: 13px;
   outline: none;
 }
-
-.field-input::placeholder {
-  color: #aaa49b;
-  opacity: 1;
-}
-
-.field-input:focus {
-  border-color: #cba686;
-}
-
+.field-input::placeholder { color: #aaa49b; opacity: 1; }
+.field-input:focus { border-color: #cba686; }
 .submit {
   width: 100%;
   min-height: 54px;
   margin-top: 24px;
-  padding: 0 17px;
+  padding: 14px 17px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   border: 0;
   border-radius: 0;
   background: #cba686;
@@ -175,17 +139,8 @@ a{
   line-height: 22px;
   cursor: pointer;
 }
-
-.submit:hover {
-  background: #d9b79a;
-}
-
-.arrow {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 19px;
-  line-height: 23px;
-}
-
+.submit:hover { background: #d9b79a; }
+.arrow { font-family: "IBM Plex Mono", monospace; font-size: 19px; line-height: 23px; flex-shrink: 0; }
 .signup {
   margin-top: 24px;
   padding-top: 18px;
@@ -200,11 +155,7 @@ a{
   font-size: 13px;
   line-height: 18px;
 }
-
-.signup-text {
-  color: #aaa49b;
-}
-
+.signup-text { color: #aaa49b; }
 .signup-link {
   color: #cba686;
   font-size: 14px;
@@ -212,9 +163,9 @@ a{
   line-height: 20px;
   text-decoration: none;
 }
+.signup-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.signup-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (max-width: 560px) {
+  .form { padding: 22px 18px; }
 }
 </style>
