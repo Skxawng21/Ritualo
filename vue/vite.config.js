@@ -1,14 +1,16 @@
-import vue from '@vitejs/plugin-vue'
+﻿import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue()],
-  server:{
-    proxy:{
-      '/api':{
-        target:'http://localhost:3000',
-        changeOrigin:true
+  // Base path for GitHub Pages (https://skxawng21.github.io/Ritualo/)
+  base: process.env.GITHUB_PAGES ? '/Ritualo/' : '/',
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true
       }
     }
   }

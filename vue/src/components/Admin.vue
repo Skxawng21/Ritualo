@@ -1,3 +1,7 @@
+<script setup>
+const base = import.meta.env.BASE_URL
+</script>
+
 <template>
     <div class="crumbs">
         <RouterLink to="/" class="crumb-link">← Каталог</RouterLink>
@@ -25,7 +29,7 @@
 
             <div class="product-list">
                 <div class="product selected">
-                    <div class="thumb monolith"></div>
+                    <div class="thumb monolith" :style="{ backgroundImage: `url(${base}monolit.png)` }"></div>
                     <div class="product-meta">
                         <div class="product-name">Могила «Монолит»</div>
                         <div class="product-price">6 490 ₽</div>
@@ -33,7 +37,7 @@
                     <div class="status">Выбран</div>
                 </div>
                 <div class="product">
-                    <div class="thumb plate"></div>
+                    <div class="thumb plate" :style="{ backgroundImage: `url(${base}monolit.png)` }"></div>
                     <div class="product-meta">
                         <div class="product-name">Мемориальная табличка «Пласт»</div>
                         <div class="product-price">3 690 ₽</div>
@@ -41,7 +45,7 @@
                     <div class="status">Править</div>
                 </div>
                 <div class="product">
-                    <div class="thumb contour"></div>
+                    <div class="thumb contour" :style="{ backgroundImage: `url(${base}monolit.png)` }"></div>
                     <div class="product-meta">
                         <div class="product-name">Мавзолей «Контур»</div>
                         <div class="product-price">5 490 ₽</div>
@@ -313,9 +317,9 @@ a { text-decoration: none; }
     background-size: cover;
     border: 5px solid #aaa4a8;
 }
-.monolith { background-image: url("/�������.png"); }
-.plate { background-image: url("/�������.png"); background-color: #60645c; }
-.contour { background-image: url("/�������.png"); background-color: #704542; }
+.monolith {}
+.plate { background-color: #60645c; }
+.contour { background-color: #704542; }
 .product-meta { min-width: 0; flex: 1; }
 .product-name {
     font-family: "Montserrat", sans-serif;

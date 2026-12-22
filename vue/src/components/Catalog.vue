@@ -7,7 +7,7 @@
             <button class="slider-button">Смотреть каталог →</button>
         </div>
         <div class="slider-img">
-            <img src="../../public/Крупный план искусственного камня.png">
+            <img :src="base + 'slider-hero.png'" alt="Stone Lab">
         </div>
     </div>
     <div class="category">
@@ -19,7 +19,7 @@
 
         <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
-                <img src="/«Монолит».png" alt="монолит">
+                <img :src="base + 'monolit.png'" alt="«Монолит»">
             </div>
             <div class="product-info">
                 <div class="product-name">
@@ -37,7 +37,7 @@
         </RouterLink>
         <RouterLink to="/castom" tag="div" class="product-card">
             <div class="product-img">
-                <img src="/«Монолит».png" alt="монолит">
+                <img :src="base + 'monolit.png'" alt="«Монолит»">
             </div>
             <div class="product-info">
                 <div class="product-name">
@@ -55,7 +55,7 @@
         </RouterLink>
         <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
-                <img src="/«Монолит».png" alt="монолит">
+                <img :src="base + 'monolit.png'" alt="«Монолит»">
             </div>
             <div class="product-info">
                 <div class="product-name">
@@ -73,7 +73,7 @@
         </RouterLink>
         <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
-                <img src="/«Монолит».png" alt="монолит">
+                <img :src="base + 'monolit.png'" alt="«Монолит»">
             </div>
             <div class="product-info">
                 <div class="product-name">
@@ -91,7 +91,7 @@
         </RouterLink>
         <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
-                <img src="/«Монолит».png" alt="монолит">
+                <img :src="base + 'monolit.png'" alt="«Монолит»">
             </div>
             <div class="product-info">
                 <div class="product-name">
@@ -109,7 +109,7 @@
         </RouterLink>
         <RouterLink to="/product" tag="div" class="product-card">
             <div class="product-img">
-                <img src="/«Монолит».png" alt="монолит">
+                <img :src="base + 'monolit.png'" alt="«Монолит»">
             </div>
             <div class="product-info">
                 <div class="product-name">
@@ -226,3 +226,6 @@
     .category { flex-direction: column; align-items: flex-start; }
 }
 </style>
+<script setup>
+const base = import.meta.env.BASE_URL
+</script>

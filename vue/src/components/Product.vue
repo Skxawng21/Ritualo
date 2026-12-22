@@ -1,3 +1,7 @@
+<script setup>
+const base = import.meta.env.BASE_URL
+</script>
+
 <template>
     <div class="crumbs">
         <RouterLink to="/" class="crumb-link">←&nbsp; Каталог</RouterLink>
@@ -8,7 +12,7 @@
     <div class="product-page">
         <div class="product-visual">
             <div class="product-photo">
-                <img src="../../public/«Монолит».png" alt="Каменная плита «Монолит» в чёрном цвете"
+                <img  :src="base + 'monolit.png'"  alt="Каменная плита «Монолит» в чёрном цвете"
                     class="photo" />
             </div>
             <div class="photo-caption mono">МОГИЛА «МОНОЛИТ»</div>

@@ -53,7 +53,14 @@ GRANT SELECT ON `PP`.`product_images`   TO 'pp_client'@'localhost';
 GRANT SELECT ON `PP`.`v_catalog_products` TO 'pp_client'@'localhost';
 
 -- Пользователи/адреса (backend должен ограничивать доступ только своим user_id)
-GRANT SELECT, INSERT, UPDATE ON `PP`.`users`          TO 'pp_client'@'localhost';
+-- role_id имеет DEFAULT 2 (клиент), is_active DEFAULT 1 — при регистрации их можно не указывать.
+-- Менять role_id / is_active / чужой профиль клиенту НЕльзя: это делает только администратор.
+GRANT SELECT (id, role_id, full_name, email, phone, password_hash, is_active, created_at, updated_at)
+  ON `PP`.`users` TO 'pp_client'@'localhost';
+GRANT INSERT (full_name, email, phone, password_hash)
+  ON `PP`.`users` TO 'pp_client'@'localhost';
+GRANT UPDATE (full_name, phone, password_hash)
+  ON `PP`.`users` TO 'pp_client'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `PP`.`user_addresses` TO 'pp_client'@'localhost';
 
 -- Корзина
@@ -64,8 +71,17 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON `PP`.`cart_items` TO 'pp_client'@'localh
 GRANT SELECT, INSERT ON `PP`.`orders`      TO 'pp_client'@'localhost';
 GRANT SELECT, INSERT ON `PP`.`order_items` TO 'pp_client'@'localhost';
 
--- Кастомные детали могилы (клиент может создавать и просматривать; правки статусов/заметок менеджера — админ)
-GRANT SELECT, INSERT, UPDATE ON `PP`.`custom_grave_orders` TO 'pp_client'@'localhost';
+-- Кастомные детали могилы: клиент создаёт заявку и уточняет её параметры.
+-- status, extra_price, manager_notes, order_id и order_item_id меняет только администратор.
+-- Backend при создании должен принудительно ставить status='draft', extra_price=0.
+GRANT SELECT ON `PP`.`custom_grave_orders` TO 'pp_client'@'localhost';
+GRANT INSERT ON `PP`.`custom_grave_orders` TO 'pp_client'@'localhost';
+GRANT UPDATE (
+  deceased_full_name, birth_date, death_date, epitaph_text, material,
+  color_id, size_variant_id, width_cm, height_cm, thickness_cm,
+  portrait_url, engraving_details, installation_needed,
+  installation_address, desired_install_date
+) ON `PP`.`custom_grave_orders` TO 'pp_client'@'localhost';
 
 -- Просмотр представлений по заказам (фильтровать по user_id на backend)
 GRANT SELECT ON `PP`.`v_order_details`             TO 'pp_client'@'localhost';

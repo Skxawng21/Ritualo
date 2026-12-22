@@ -26,7 +26,7 @@
                 <div class="cart-row">
                     <div class="product">
                         <div class="product-photo">
-                            <img src="/«Монолит».png" alt="Монолит" class="photo" />
+                            <img :src="base + 'monolit.png'" alt="Монолит" class="photo" />
                         </div>
                         <div class="product-info">
                             <div class="product-name">Могила «Монолит»</div>
@@ -65,7 +65,7 @@
                 <div class="cart-row">
                     <div class="product">
                         <div class="product-photo">
-                            <img src="/«Монолит».png" alt="Пласт" class="photo" />
+                            <img :src="base + 'monolit.png'" alt="Пласт" class="photo" />
                         </div>
                         <div class="product-info">
                             <div class="product-name">Мемориальная табличка «Пласт»</div>
@@ -104,7 +104,7 @@
                 <div class="cart-row">
                     <div class="product">
                         <div class="product-photo">
-                            <img src="/«Монолит».png" alt="Контур" class="photo" />
+                            <img :src="base + 'monolit.png'" alt="Контур" class="photo" />
                         </div>
                         <div class="product-info">
                             <div class="product-name">Мавзолей «Контур»</div>
@@ -222,6 +222,10 @@
         </section>
     </div>
 </template>
+
+<script setup>
+const base = import.meta.env.BASE_URL
+</script>
 
 <style scoped>
 a{ text-decoration: none; }

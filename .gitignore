@@ -1,0 +1,5 @@
+﻿# Root is not the Vue app (Vue app lives in /vue)
+# This .gitignore is for repo housekeeping.
+.DS_Store
+Thumbs.db
+*.log

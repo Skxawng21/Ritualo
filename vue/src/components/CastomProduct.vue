@@ -1,3 +1,7 @@
+<script setup>
+const base = import.meta.env.BASE_URL
+</script>
+
 <template>
     <div class="crumbs">
         <RouterLink to="/" class="crumb-link">← Каталог</RouterLink>
@@ -12,7 +16,7 @@
                 <button type="button" class="view-btn">3D</button>
             </div>
             <div class="stone-photo">
-                <img src="../../public/«Монолит».png" alt="Образец чёрного камня для могилы «Монолит»" class="photo" />
+                <img  :src="base + 'monolit.png'"  alt="Образец чёрного камня для могилы «Монолит»" class="photo" />
             </div>
             <div class="photo-caption">
                 <div>МОГИЛА «МОНОЛИТ»</div>

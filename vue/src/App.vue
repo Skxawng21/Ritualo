@@ -2,10 +2,10 @@
   <header class="site-header">
     <div class="logo-block">
       <div class="logo">
-        <img src="/logo.svg" alt="Logo">
+        <img :src="base + 'logo.svg'" alt="Logo">
       </div>
       <div class="logo-text">
-        <p class="logo-name">STONE LAB</p>
+        <p class="logo-name">Stone Lab</p>
         <p class="logo-description mono">каменная / мастерская</p>
       </div>
     </div>
@@ -37,6 +37,7 @@
 <script setup>
 import { ref } from 'vue'
 const menuOpen = ref(false)
+const base = import.meta.env.BASE_URL
 </script>
 
 <style scoped>
